@@ -986,3 +986,169 @@ body {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+/* Nút "bấm vào đây", chữ "Anh iu em" và tim rơi */
+.love-btns {
+  position: fixed;
+  left: 16px;
+  top: calc(50% - 20px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.love-btn {
+  padding: 10px 18px;
+  font-size: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6bb5, #e0559a);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(255, 107, 181, 0.6);
+  cursor: pointer;
+  animation: love-btn-pulse 1.6s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes love-btn-pulse {
+  50% {
+    box-shadow: 0 0 28px rgba(255, 107, 181, 0.95);
+  }
+}
+
+.love-msg {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  text-align: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+  color: #ffc2dd;
+  text-shadow: 0 0 18px #ff6bb5, 0 0 36px #e0559a;
+  pointer-events: none;
+}
+
+.love-text,
+.love-name {
+  display: none;
+  font-weight: 700;
+}
+
+.love-text {
+  font-size: clamp(32px, 9vmin, 64px);
+}
+
+.love-name {
+  margin-top: 8px;
+  font-size: clamp(20px, 5.5vmin, 38px);
+}
+
+.love-text.show,
+.love-name.show {
+  display: block;
+  animation: love-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes love-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.heart {
+  position: fixed;
+  top: -10vh;
+  z-index: 998;
+  color: #ff6bb5;
+  pointer-events: none;
+  animation: heart-fall linear forwards;
+}
+
+@keyframes heart-fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* Ảnh "bắn" lên màn hình */
+.photo-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 2vmin;
+  padding: 4vmin;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.photo-wall.show {
+  display: flex;
+}
+
+.photo {
+  width: min(16vw, 26vh);
+  padding: 6px 6px 22px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 107, 181, 0.35);
+  animation: photo-shoot 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.photo:nth-child(1) { --i: 0; --r: -7deg; }
+.photo:nth-child(2) { --i: 1; --r: 4deg; margin-top: 6vh; }
+.photo:nth-child(3) { --i: 2; --r: -3deg; }
+.photo:nth-child(4) { --i: 3; --r: 6deg; margin-top: 6vh; }
+.photo:nth-child(5) { --i: 4; --r: -5deg; }
+
+@keyframes photo-shoot {
+  0% {
+    transform: translateY(110vh) rotate(0deg) scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(var(--r)) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Điện thoại / màn hình dọc: xếp 2 - 2 - 1 */
+@media (orientation: portrait) {
+  .photo-wall {
+    gap: 3vw;
+  }
+
+  .photo {
+    width: min(40vw, 20vh);
+    padding: 5px 5px 18px;
+  }
+
+  .photo:nth-child(2),
+  .photo:nth-child(4) {
+    margin-top: 0;
+  }
+}
